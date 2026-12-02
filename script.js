@@ -33,13 +33,20 @@
     modal.hidden = false;
   };
 
-  // 綁定所有報名按鈕 -> Google 表單
+  // 綁定所有報名按鈕 -> Google 表單（並送出 GA 事件統計）
   document.querySelectorAll('.js-register-link').forEach((link) => {
     const formUrl = cfg.registrationFormUrl;
     if (!isPlaceholder(formUrl)) {
       link.setAttribute('href', formUrl);
       link.setAttribute('target', '_blank');
       link.setAttribute('rel', 'noopener noreferrer');
+      link.addEventListener('click', () => {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'click_register', {
+            button_location: link.dataset.source || 'unknown',
+          });
+        }
+      });
     } else {
       link.addEventListener('click', (e) => {
         e.preventDefault();

@@ -685,6 +685,9 @@
     if (startOverlay) startOverlay.hidden = true;
     if (endOverlay) endOverlay.hidden = true;
     running = true;
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'play_minigame', { game_name: 'christmas_pickleball' });
+    }
     updateHUD();
     playTone(523, 0.1, 'triangle', 0.14);
     lastFrame = performance.now();
